@@ -1,139 +1,126 @@
 <h1 align="center">Malav Gajera</h1>
-<h3 align="center">Backend &amp; Cloud Engineer · MS @ Northeastern</h3>
+<h3 align="center">Software Engineer · Backend Systems · Distributed Systems · Cloud &amp; AI Infrastructure</h3>
 
 <p align="center">
-  <a href="https://malavgajera.is-a.dev">
-    <img src="https://img.shields.io/badge/Portfolio-malavgajera.is--a.dev-06b6d4?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="https://malavgajera.is-a.dev/blog">
-    <img src="https://img.shields.io/badge/Blog-Notes_on_backend_systems-3b82f6?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Blog" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/malav-gajera-884003202/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:gajera.ma@northeastern.edu">
-    <img src="https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://malavgajera.is-a.dev/resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-PDF-1f2937?style=flat&logo=adobeacrobatreader&logoColor=white" alt="Resume" />
-  </a>
+  <a href="https://malavgajera.is-a.dev">Portfolio</a> ·
+  <a href="https://malavgajera.is-a.dev/resume.pdf">Résumé</a> ·
+  <a href="https://malavgajera.is-a.dev/blog">Technical writing</a> ·
+  <a href="https://linkedin.com/in/malavgajera">LinkedIn</a> ·
+  <a href="mailto:gajera.ma@northeastern.edu">Email</a>
 </p>
 
 ---
 
-### About
-
-MS in Computer Software Engineering @ **Northeastern University** (3.9 GPA), graduating **December 2026**.
-Currently a **Software Engineer Co-op** at **Crewasis**, building AI-marketing infrastructure.
-
-I focus on backend services, cloud infrastructure, and the CI/CD that ties them together — Python, Java, AWS, PostgreSQL, Terraform.
-
-**Open to full-time Backend / Cloud Engineering roles starting January 2027.**
+I'm a software engineer in Boston building backend services and the
+infrastructure they run on — durable event processing, distributed task
+execution, and AWS infrastructure in Terraform. Most recently a Software
+Engineer Co-op at Crewasis in New York, and before that thirteen months as a
+Software Developer Intern at Tatvasoft. My graduate studies at Northeastern
+University are in Software Engineering Systems.
 
 ---
 
-### Featured case studies
+## Featured projects
 
-Each project has a written case study with architecture diagrams, key decisions, and trade-offs.
+### [Event-Sourced AI Agent Operations Platform](https://github.com/malav-250/agent-operations-platform)
 
-<table>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>🚀 <a href="https://malavgajera.is-a.dev/projects/distributed-task-queue">Distributed Task Queue</a></h4>
-      <p><b>Celery + RabbitMQ — Circuit Breakers, Observability, Terraform</b></p>
-      <p>Production-grade task queue with dead-letter routing, idempotency keys, Redis-backed circuit breakers, and a Prometheus/Grafana observability stack. 8 services containerized via Docker Compose, deployed to ECS Fargate via Terraform.</p>
-      <p><a href="https://github.com/malav-250/distributed-task-queue">Repo</a> · <a href="https://malavgajera.is-a.dev/projects/distributed-task-queue">Case study</a> · <a href="https://malavgajera.is-a.dev/blog/dead-letter-routing">Blog post</a></p>
-    </td>
-    <td valign="top" width="50%">
-      <h4>📞 <a href="https://malavgajera.is-a.dev/projects/voice-agent">Real-Time AI Voice Agent</a></h4>
-      <p><b>Sub-Second Phone Conversations — Streaming STT + LLM + TTS</b></p>
-      <p>Voice agent handling real phone calls. Streaming pipeline over Twilio Media Streams with interrupt-aware router + barge-in support, so the caller can cut the agent off mid-sentence.</p>
-      <p><a href="https://github.com/malav-250/deepgram-voice-agent">Repo</a> · <a href="https://malavgajera.is-a.dev/projects/voice-agent">Case study</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>☁️ <a href="https://malavgajera.is-a.dev/projects/cloud-native-app">Resilient Cloud Deployment Platform</a></h4>
-      <p><b>Full AWS Stack — Terraform IaC, Multi-AZ, Blue-Green CI/CD</b></p>
-      <p>3-repo platform: FastAPI service, Terraform IaC for the full AWS topology, and serverless email verification. Multi-AZ Auto Scaling Group behind an ALB with blue-green deployments via AMI bake.</p>
-      <p><a href="https://github.com/malav-250/cloud-webapp">Web</a> · <a href="https://github.com/malav-250/cloud-tf-aws-infra">Infra</a> · <a href="https://github.com/malav-250/cloud-serverless">Serverless</a> · <a href="https://malavgajera.is-a.dev/projects/cloud-native-app">Case study</a></p>
-    </td>
-    <td valign="top" width="50%">
-      <h4>🚗 <a href="https://malavgajera.is-a.dev/projects/transportation-platform">Vehicle Rental Microservices Platform</a></h4>
-      <p><b>Spring Boot — Concurrent Booking with Transactional Locks</b></p>
-      <p>Ride-booking platform on Spring Boot microservices. Row-level pessimistic locks prevent double-booking under contention; Redis caches the high-read paths so the database isn&apos;t hammered.</p>
-      <p><a href="https://github.com/malav-250/transportation-platform">Repo</a> · <a href="https://malavgajera.is-a.dev/projects/transportation-platform">Case study</a></p>
-    </td>
-  </tr>
-</table>
+The reliability layer an agent platform needs underneath it. An event with a registered
+schema is validated *before* the append; unregistered topics pass in the default
+permissive mode and are rejected in strict mode. Completion is tracked per `(handler, event)`, so one failed event
+can be re-offered to the handler that missed it instead of replaying the stream.
+Scheduled-task claims carry a generation: a commit from an expired claim is
+refused by the database in the same transaction as the state write — fencing the
+*commitment*, not the execution. Promotion is gated on governance and policy
+decisions plus SHA-256 evidence verification.
 
----
+**43 registered event schemas · 237 regression tests · 10 demonstrations ·
+4 reproducible experiments · zero runtime dependencies** — at the
+[v0.1.0](https://github.com/malav-250/agent-operations-platform/releases/tag/v0.1.0)
+release.
 
-### Latest writing
+`Python` · `asyncio` · `SQLite (WAL)` · `Event sourcing` · `unittest`
+— [Case study](https://malavgajera.is-a.dev/projects/agent-operations-platform)
+· [Design write-up](https://malavgajera.is-a.dev/blog/a-lease-that-expires-is-not-a-lock)
 
-[![Latest blog post](https://img.shields.io/badge/📝_Latest-Designing_dead--letter_routing_for_a_distributed_task_queue-06b6d4?style=for-the-badge)](https://malavgajera.is-a.dev/blog/dead-letter-routing)
+### [Distributed Task Queue & Workflow Engine](https://github.com/malav-250/distributed-task-queue)
 
-Why naive Celery retries silently drop messages, and the RabbitMQ DLX patterns that keep every failure observable and replayable. → [Read on the blog](https://malavgajera.is-a.dev/blog/dead-letter-routing)
+A task queue built around failure handling. A failing task is classified in
+Celery's `on_failure` hook, written to PostgreSQL as `DEAD_LETTERED` and
+forwarded to a dedicated queue — dead-lettering in the application rather than
+the broker, so the failure queue is ordinary SQL and replay runs from the
+database. A PostgreSQL unique constraint enforces idempotency keys, with retries
+gated on a completion marker written after the task body returns. Redis backs a
+three-state circuit breaker over a sliding failure-ratio window.
 
----
+`Python` · `Celery` · `RabbitMQ` · `Redis` · `PostgreSQL` · `Terraform`
+— [Case study](https://malavgajera.is-a.dev/projects/distributed-task-queue)
+· [Why not a DLX](https://malavgajera.is-a.dev/blog/dead-letter-routing)
 
-### What I work with
+### [Resilient Cloud Deployment Platform](https://github.com/malav-250/cloud-tf-aws-infra)
 
-**Languages**
+A full AWS topology as code across three repositories: a FastAPI service, the
+Terraform infrastructure, and serverless email verification. Application
+artifacts are immutable Packer-baked AMIs, and a release rolls out through an
+Auto Scaling Group instance refresh with a minimum-healthy-percentage floor,
+advancing only as new instances pass load-balancer health checks. GitHub Actions
+validates the Terraform and builds the AMI.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white)
-
-**Backend &amp; APIs**
-
-![Django](https://img.shields.io/badge/Django-092E20?style=flat&logo=django&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat&logo=springboot&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet&logoColor=white)
-![Celery](https://img.shields.io/badge/Celery-37814A?style=flat&logo=celery&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat&logo=rabbitmq&logoColor=white)
-
-**Cloud &amp; DevOps**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonwebservices&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat&logo=terraform&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
-![Packer](https://img.shields.io/badge/Packer-02A8EF?style=flat&logo=packer&logoColor=white)
-
-**Databases &amp; caching**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)
-![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat&logo=amazondynamodb&logoColor=white)
-
-**Observability**
-
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat&logo=grafana&logoColor=white)
-![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat&logo=opentelemetry&logoColor=white)
+`AWS` · `Terraform` · `Packer` · `EC2 / ASG / ALB` · `RDS` · `Lambda`
+— [Application](https://github.com/malav-250/cloud-webapp)
+· [Serverless](https://github.com/malav-250/cloud-serverless)
+· [Case study](https://malavgajera.is-a.dev/projects/cloud-native-app)
 
 ---
 
-### GitHub stats
+## Open source
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=malav-250&show_icons=true&theme=default&hide_border=true&count_private=true" height="165" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=malav-250&layout=compact&theme=default&hide_border=true" height="165" alt="Top Languages" />
-</p>
+**[pika](https://github.com/pika/pika) · [PR #1934](https://github.com/pika/pika/pull/1934) — open**
+
+`Connection.channel(timeout=...)` leaked a channel when the wait timed out: the
+client gave up while the broker had already opened the channel, leaving it
+allocated with no handle. The PR closes the channel on that path and tightens the
+open-timeout regression tests. Filed against maintainer issue
+[#1903](https://github.com/pika/pika/issues/1903); milestone 1.6.0, CI green, no
+formal review yet.
 
 ---
 
-<p align="center">
-  <i>Open to full-time <b>Backend / Cloud Engineering</b> roles starting <b>January 2027</b>.</i>
-  <br/>
-  📩 <a href="mailto:gajera.ma@northeastern.edu">gajera.ma@northeastern.edu</a> · <a href="https://malavgajera.is-a.dev"><b>malavgajera.is-a.dev</b></a>
-</p>
+## Also built
+
+**Distributed GPU Training Pipeline** — a two-person graduate project on making
+video training tractable. Surveillance footage is sampled through ResNet-50 into
+an HDF5 feature store, so training streams tensors instead of decoding MP4.
+Preprocessing parallelises to 5.95× on 8 workers; DDP reached 1.41× and FSDP
+1.65× at 3 GPUs against a single-GPU baseline.
+`PyTorch` · `DDP / FSDP` · `NCCL` · `HDF5`
+— [Case study](https://malavgajera.is-a.dev/projects/distributed-training-infra)
+
+**[Vehicle Rental & Booking Platform](https://github.com/malav-250/transportation-platform)**
+— a five-person graduate project: a layered Spring Boot backend over PostgreSQL
+with a Next.js frontend, 44 Java classes across controller, service, repository
+and model packages. I built the login endpoint, the Command pattern behind
+booking actions, the admin vehicle-management UI, and an NLP chatbot.
+`Java` · `Spring Boot` · `Spring Data JPA` · `PostgreSQL`
+— [Case study](https://malavgajera.is-a.dev/projects/transportation-platform)
+
+---
+
+## Technical writing
+
+- **[A lease that expires is not a lock](https://malavgajera.is-a.dev/blog/a-lease-that-expires-is-not-a-lock)** — exclusive execution and exclusive commitment are different problems; which one fencing actually solves.
+- **[When the code is real and the description isn't](https://malavgajera.is-a.dev/blog/architectural-hallucination)** — the hallucination that fails *open*: every component real, the code working, the architecture never built.
+- **[Dead-lettering without a Dead Letter Exchange](https://malavgajera.is-a.dev/blog/dead-letter-routing)** — what you give up by moving dead-letter routing out of the broker.
+
+---
+
+## Technical skills
+
+- **Languages & OS** — Python, Java, C#, SQL, TypeScript, Bash, Linux
+- **Frameworks & APIs** — FastAPI, Django, ASP.NET Core, Spring Boot, React
+- **Data & distributed systems** — PostgreSQL, SQL Server, Redis, SQLite (WAL), Celery, RabbitMQ, event sourcing
+- **Cloud & infrastructure** — AWS (EC2, ECS Fargate, Lambda, RDS, S3, ALB, IAM, KMS), Terraform, Packer, Docker, GitHub Actions
+- **Testing & observability** — unittest, Pytest, xUnit, Prometheus, Grafana, CloudWatch, structured logging
+
+---
+
+Open to full-time software engineering roles starting January 2027.
