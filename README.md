@@ -11,12 +11,13 @@
 
 ---
 
-I'm a software engineer in Boston building backend services and the
-infrastructure they run on — durable event processing, distributed task
-execution, and AWS infrastructure in Terraform. Most recently a Software
-Engineer Co-op at Crewasis in New York, and before that thirteen months as a
-Software Developer Intern at Tatvasoft. My graduate studies at Northeastern
-University are in Software Engineering Systems.
+I'm a software engineer based in Boston, focused on backend systems,
+distributed computing, and cloud infrastructure. I've built production backend
+services at Crewasis and Tatvasoft, and developed systems for durable event
+processing, distributed task execution, and AI infrastructure. My graduate
+studies at Northeastern University are in Software Engineering Systems.
+
+**Open to full-time software engineering opportunities starting January 2027.**
 
 ---
 
@@ -24,19 +25,14 @@ University are in Software Engineering Systems.
 
 ### [Event-Sourced AI Agent Operations Platform](https://github.com/malav-250/agent-operations-platform)
 
-The reliability layer an agent platform needs underneath it. An event with a registered
-schema is validated *before* the append; unregistered topics pass in the default
-permissive mode and are rejected in strict mode. Completion is tracked per `(handler, event)`, so one failed event
-can be re-offered to the handler that missed it instead of replaying the stream.
-Scheduled-task claims carry a generation: a commit from an expired claim is
-refused by the database in the same transaction as the state write — fencing the
-*commitment*, not the execution. Promotion is gated on governance and policy
-decisions plus SHA-256 evidence verification.
+Built an event-sourced Python runtime for reliable AI agent operations, with
+durable event persistence, per-handler recovery, and generation-fenced
+task-state transitions. The platform enforces policy-gated deployments through
+scoped approvals and SHA-256 evidence verification.
 
-**43 registered event schemas · 237 regression tests · 10 demonstrations ·
-4 reproducible experiments · zero runtime dependencies** — at the
-[v0.1.0](https://github.com/malav-250/agent-operations-platform/releases/tag/v0.1.0)
-release.
+At the [v0.1.0](https://github.com/malav-250/agent-operations-platform/releases/tag/v0.1.0)
+release: **43 registered event schemas · 237 regression tests · 10 demonstrations ·
+4 reproducible engineering experiments · zero third-party runtime dependencies**.
 
 `Python` · `asyncio` · `SQLite (WAL)` · `Event sourcing` · `unittest`
 — [Case study](https://malavgajera.is-a.dev/projects/agent-operations-platform)
@@ -76,12 +72,13 @@ validates the Terraform and builds the AMI.
 
 **[pika](https://github.com/pika/pika) · [PR #1934](https://github.com/pika/pika/pull/1934) — open**
 
-`Connection.channel(timeout=...)` leaked a channel when the wait timed out: the
-client gave up while the broker had already opened the channel, leaving it
-allocated with no handle. The PR closes the channel on that path and tightens the
-open-timeout regression tests. Filed against maintainer issue
-[#1903](https://github.com/pika/pika/issues/1903); milestone 1.6.0, CI green, no
-formal review yet.
+Contributed a channel lifecycle and resource-cleanup fix to pika, the Python
+RabbitMQ client. `Connection.channel(timeout=...)` leaked a channel when the
+timeout expired before the channel opened — the pending channel stayed
+allocated against the negotiated `channel_max` with no handle to close it. The
+pull request closes it on that path and adds regression tests for the failure
+path. Filed against maintainer issue
+[#1903](https://github.com/pika/pika/issues/1903).
 
 ---
 
@@ -120,7 +117,3 @@ booking actions, the admin vehicle-management UI, and an NLP chatbot.
 - **Data & distributed systems** — PostgreSQL, SQL Server, Redis, SQLite (WAL), Celery, RabbitMQ, event sourcing
 - **Cloud & infrastructure** — AWS (EC2, ECS Fargate, Lambda, RDS, S3, ALB, IAM, KMS), Terraform, Packer, Docker, GitHub Actions
 - **Testing & observability** — unittest, Pytest, xUnit, Prometheus, Grafana, CloudWatch, structured logging
-
----
-
-Open to full-time software engineering roles starting January 2027.
