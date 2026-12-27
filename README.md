@@ -84,13 +84,14 @@ path. Filed against maintainer issue
 
 ## Also built
 
-**Distributed GPU Training Pipeline** — a two-person graduate project on making
-video training tractable. Surveillance footage is sampled through ResNet-50 into
-an HDF5 feature store, so training streams tensors instead of decoding MP4.
-Preprocessing parallelises to 5.95× on 8 workers; DDP reached 1.41× and FSDP
-1.65× at 3 GPUs against a single-GPU baseline.
+**Distributed GPU Training Pipeline** — a two-person graduate project on parallel
+video preprocessing and distributed model training. Surveillance footage is sampled
+through ResNet-50 into an HDF5 feature store, so training streams tensors instead of
+decoding MP4. PyTorch DDP and FSDP benchmarks reached 1.41× and approximately 1.65×
+at three GPUs against their single-GPU baselines.
 `PyTorch` · `DDP / FSDP` · `NCCL` · `HDF5`
 — [Case study](https://malavgajera.is-a.dev/projects/distributed-training-infra)
+· [Documentation](https://github.com/malav-250/distributed-training-pipeline)
 
 **[Vehicle Rental & Booking Platform](https://github.com/malav-250/transportation-platform)**
 — a five-person graduate project: a layered Spring Boot backend over PostgreSQL
