@@ -6,7 +6,7 @@
   <a href="https://malavgajera.is-a.dev/resume.pdf">Résumé</a> ·
   <a href="https://malavgajera.is-a.dev/blog">Technical writing</a> ·
   <a href="https://linkedin.com/in/malavgajera">LinkedIn</a> ·
-  <a href="mailto:gajera.ma@northeastern.edu">Email</a>
+  <a href="mailto:malavgajera250@gmail.com">Email</a>
 </p>
 
 ---
